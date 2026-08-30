@@ -19,7 +19,7 @@ if prompt := st.chat_input("How can I help you today?"):
         with st.spinner("Thinking..."):
             try:
                 webhook_url = "http://localhost:5678/webhook-test/86322755-ce32-4c44-838a-6c136eac1e79"
-                response = requests.post(webhook_url, json={"message": prompt}, timeout=30)
+                response = requests.post(webhook_url, json={"message": prompt}, timeout=90)
                 
                 if response.status_code == 200:
                     res_data = response.json()
